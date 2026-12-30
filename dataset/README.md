@@ -2,60 +2,66 @@
 
 ## 1. Dataset Information
 
-**Dataset Name:** Global Landslide Catalog
+- **Dataset Name:** Global Landslide Catalog Export
+- **Original Publisher:** National Aeronautics and Space Administration (NASA)
+- **Download Platform:** Kaggle
+- **Dataset Contributor:** pratul007
+- **File Format:** CSV
+- **Number of Records:** 11,033
+- **Number of Columns:** 31
+- **Countries Covered:** 141
+- **Recorded Period:** 1988–2017
 
-**Project Title:** Global Landslide Data Analysis Using Apache Spark
+## 2. Dataset Sources
 
-**File Format:** CSV (Comma-Separated Values)
+**Kaggle Download Page:**
 
-**Dataset Period:** 1988–2017
+https://www.kaggle.com/datasets/pratul007/global-landslide-catalog-export?resource=download
 
-**Number of Records:** 11,033
+**Original NASA Dataset:**
 
-**Number of Columns:** 31
+https://catalog.data.gov/dataset/global-landslide-catalog-export
 
-**Countries Covered:** 141
+The dataset was downloaded from Kaggle. NASA is identified as the original publisher of the Global Landslide Catalog Export.
 
-## 2. Dataset Description
+## 3. Dataset Description
 
 The Global Landslide Catalog contains historical records of landslide events reported around the world. Each record provides information about a landslide event, including its date, geographical location, category, triggering factor, size and reported impacts.
 
-This dataset will be used to analyse historical landslide patterns using Apache Spark. The analysis will focus on geographical distribution, landslide characteristics, triggering factors and reported impacts.
+This dataset will be analysed using Apache Spark to identify historical landslide patterns based on geographical distribution, triggering factors, landslide characteristics and reported impacts.
 
-## 3. Important Attributes
+## 4. Important Attributes
 
 | Attribute | Description |
 |---|---|
-| event_id | Unique identifier for each landslide event |
-| event_date | Date when the landslide occurred |
-| landslide_category | Classification of the landslide |
+| event_id | Unique event identifier |
+| event_date | Date of the landslide |
+| landslide_category | Landslide classification |
 | landslide_trigger | Reported triggering factor |
-| landslide_size | Recorded size of the landslide |
-| fatality_count | Number of reported fatalities |
-| injury_count | Number of reported injuries |
-| country_name | Country where the event occurred |
+| landslide_size | Recorded landslide size |
+| fatality_count | Reported fatalities |
+| injury_count | Reported injuries |
+| country_name | Country of occurrence |
 | admin_division_name | Administrative region |
 | longitude | Geographic longitude |
 | latitude | Geographic latitude |
-| landslide_setting | Environmental setting of the landslide |
-| storm_name | Associated storm name, if recorded |
+| landslide_setting | Environmental setting |
+| storm_name | Associated storm, if recorded |
 
-## 4. Data Quality Assessment
+## 5. Data Quality Assessment
 
-Initial inspection identified the following data quality issues:
+Initial inspection identified these issues:
 
-- The `event_time` column contains no recorded values.
-- The `notes` column has many missing values.
-- The `storm_name` column has many missing values.
-- The `injury_count` and `fatality_count` columns contain missing values.
-- Latitude and longitude values are available for all records.
+- `event_time` contains entirely missing values.
+- `notes` contains many missing values.
+- `storm_name` contains many missing values.
+- `injury_count` and `fatality_count` contain missing values.
+- Latitude and longitude are available for all records.
 - No duplicate `event_id` values were identified.
 
-Missing values will be examined and handled appropriately during data preprocessing. Missing injury and fatality counts will not automatically be treated as zero.
+Missing values will be examined during preprocessing. Missing injury and fatality counts will not automatically be replaced with zero.
 
-## 5. Planned Data Analysis
-
-The dataset will support the following analysis:
+## 6. Planned Data Analysis
 
 1. Identify countries with the highest number of recorded landslides.
 2. Analyse the most common landslide triggering factors.
@@ -66,9 +72,9 @@ The dataset will support the following analysis:
 7. Compare reported fatalities across countries.
 8. Examine the relationship between landslide size and reported fatalities.
 9. Analyse landslide occurrences according to environmental settings.
-10. Examine the geographical distribution of recorded landslide events.
+10. Examine the geographical distribution of landslide events.
 
-## 6. Tools and Technologies
+## 7. Tools and Technologies
 
 - Apache Spark
 - PySpark
@@ -77,8 +83,16 @@ The dataset will support the following analysis:
 - Matplotlib
 - Jupyter Notebook
 
-## 7. Data Usage
+## 8. Data Usage
 
-The dataset will be used for academic purposes in the DSC650 group project. The original dataset should remain unchanged. A separate processed dataset will be created during the preprocessing stage.
+The dataset will be used for academic purposes in the DSC650 group project.
 
-(https://www.kaggle.com/datasets/pratul007/global-landslide-catalog-export)
+The original CSV file will remain unchanged. A separate processed dataset will be generated during the data preprocessing stage.
+
+**Licence:** Verify the applicable Kaggle dataset licence and original NASA data terms before redistribution.
+
+## 9. References
+
+Kirschbaum, D. B., Adler, R., Hong, Y., Hill, S., & Lerner-Lam, A. (2010). A global landslide catalog for hazard applications: Method, results, and limitations. *Natural Hazards, 52*(3), 561–575. https://doi.org/10.1007/s11069-009-9401-4
+
+Kirschbaum, D. B., Stanley, T., & Zhou, Y. (2015). Spatial and temporal analysis of a global landslide catalog. *Geomorphology, 249*, 4–15. https://doi.org/10.1016/j.geomorph.2015.03.016
