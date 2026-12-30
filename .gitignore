@@ -182,3 +182,4 @@ dataset/*.csv
 # Spark temporary output
 spark-warehouse/
 metastore_db/
+notebooks/analysis_results/
