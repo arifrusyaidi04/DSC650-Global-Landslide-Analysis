@@ -1,0 +1,15 @@
+
+services:
+  jupyter:
+    image: jupyter/pyspark-notebook:spark-3.5.0
+    container_name: dsc650-jupyter
+    ports:
+      - "8890:8888"
+      - "4042:4040"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./dataset:/home/jovyan/data:ro
+    working_dir: /home/jovyan/work
+    restart: unless-stopped

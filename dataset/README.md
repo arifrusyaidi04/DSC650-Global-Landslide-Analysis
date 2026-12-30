@@ -91,6 +91,14 @@ The original CSV file will remain unchanged. A separate processed dataset will b
 
 **Licence:** Verify the applicable Kaggle dataset licence and original NASA data terms before redistribution.
 
+### CSV Parsing and Data Quality
+
+During initial data exploration, the dataset was found to contain 11,041 rows when loaded using the default Spark CSV reader. Further investigation identified eight additional rows containing fragments of text from multiline fields.
+
+The CSV was reloaded using Spark's `multiLine` option to correctly interpret quoted fields containing line breaks. The corrected dataset contains **11,033 records and 31 columns**.
+
+This parsing correction was performed before subsequent data cleaning and analysis to reduce the risk of incorrect column alignment.
+
 ## 9. References
 
 Kirschbaum, D. B., Adler, R., Hong, Y., Hill, S., & Lerner-Lam, A. (2010). A global landslide catalog for hazard applications: Method, results, and limitations. *Natural Hazards, 52*(3), 561–575. https://doi.org/10.1007/s11069-009-9401-4
